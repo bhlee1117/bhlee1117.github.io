@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pensieve · Byung Hun Lee</title>
+  <meta name="description" content="Wire your data, your own MATLAB functions and your plotting code into one graph. Everything is computed in MATLAB on the machine that holds the data; the browser, on any device, is only the control surface.">
+  <meta name="author" content="Byung Hun Lee">
+  <link rel="canonical" href="https://bhlee1117.github.io/projects/pensieve/">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Pensieve · Byung Hun Lee">
+  <meta property="og:description" content="Wire your data, your own MATLAB functions and your plotting code into one graph. Everything is computed in MATLAB on the machine that holds the data; the browser, on any device, is only the control surface.">
+  <meta property="og:url" content="https://bhlee1117.github.io/projects/pensieve/">
+  <meta property="og:image" content="https://bhlee1117.github.io/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="/">Byung Hun Lee</a>
+      <ul class="tabs">
+        <li><a href="/">Bio</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/cv/">CV</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/projects/" aria-current="page">Vibe coding</a></li>
+        <li><a href="/skills/">Skills</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><a href="/projects/">Vibe coding</a></p>
+        <h1>Pensieve</h1>
+        <p class="project-tagline big">A node graph for MATLAB analysis, driven from the browser</p>
+        <p class="lead">Wire your data, your own MATLAB functions and your plotting code into one graph. Everything is computed in MATLAB on the machine that holds the data; the browser, on any device, is only the control surface.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <figure class="wide-media">
+          <div class="media-frame" style="aspect-ratio: 1600 / 950">
+            <img src="/assets/img/projects/pensieve.webp" alt="The Pensieve canvas: data nodes on the left feeding function nodes and plot nodes, with coloured wires showing which results are current and which are stale." loading="lazy">
+          </div>
+          <figcaption>A workspace mid-analysis. Data nodes on the left, the function library beside them, and groups of function and plot nodes on the canvas; the colour of each wire says whether that result is current, stale or never computed.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container narrow detail-prose">
+      <section class="detail-block">
+        <h2>Why I built it</h2>
+          <p>An analysis for a paper figure is a chain of MATLAB scripts, and the chain is invisible. Which parameters produced the panel in the draft, what went out of date when I edited a helper function, whether the figure still matches the data — all of that lived in my head, and it did not survive a month away from the project.</p>
+          <p>Pensieve makes the chain the thing you work on, so those questions have answers you can point at.</p>
+      </section>
+      <section class="detail-block">
+        <h2>What it does</h2>
+          <p>Three kinds of node: a variable in a <code>.mat</code> file, one of your MATLAB functions, and a plotting function. You wire them together, and each wire shows the state of what flows through it — computed and current, stale, never computed, or blocked by an error. A stale node says which parameter or which upstream node changed, and staleness follows a function’s dependencies, so editing a helper marks everything that uses it.</p>
+          <p>Runs are queued on the server and keep going after you close the browser. Every run is kept with its parameters, so you can pin one, compare two, or go back.</p>
+          <p>The Presentation tab gathers plots by their figure index — 2A, 2B, 2C become Figure 2 — on a page at a real journal width, and exports a vector PDF, a 300&nbsp;dpi PNG, the legend text, a methods table naming the function, git commit, parameters and run id behind every panel, and a plain <code>.m</code> script that reproduces the figure without Pensieve.</p>
+      </section>
+      <section class="detail-block">
+        <h2>Many recordings at once</h2>
+          <p>Most of my analyses are the same graph run over many recordings. A workspace keeps a recording list where each recording says which file every data node reads; everything else is shared. You step through them in the toolbar, run them all at once, and one recording failing does not stop the rest.</p>
+          <p>The tuner puts a node’s numeric parameters on sliders with a downstream plot beside them, re-running only the nodes in between into a scratch area, so nothing you try is recorded as a run until you keep the values.</p>
+      </section>
+      <section class="detail-block">
+        <h2>The agent, and what it may not do</h2>
+          <p>You can ask in plain words for a branch of processing, an explanation of why something is stale, or a figure legend. The answer arrives as dashed ghost nodes on the canvas: accept it as a single undo step, or reject it. Nothing has run when you accept — you still press Run.</p>
+          <p>Its tools are read-only lookups: the function library, file and variable names, shapes, the graph, run records. There is no tool that runs MATLAB or writes a file. By default it sees names, shapes and statuses but never your values, and the key stays on the server. A failed node can ask it for a diagnosis, and only if you explicitly allow library edits can it propose a patch — which arrives as a diff for you to read.</p>
+      </section>
+      <section class="detail-block">
+        <h2>Status</h2>
+          <p>The graph logic, staleness, runs, exports and interface are covered by tests against a stand-in engine. The MATLAB bridge itself was written against the documentation on a machine with no MATLAB on it, so it ships with a self-test you run once inside MATLAB; it prints a pass or fail per entry point and points at the line to fix. I would rather say that than imply it has been through a real session it has not.</p>
+      </section>
+        <ul class="chips" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>MATLAB Engine</li><li>Claude API</li></ul>
+        <p class="media-note">The repository is private for now, so there is no link to the code.</p>
+        <p class="back-link"><a href="/projects/">← All vibe coding projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/">Byung Hun Lee</a>
+        <p>Department of Chemistry and Chemical Biology, Harvard University<br>12 Oxford Street, Cambridge, MA 02138</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:byunghun_lee@fas.harvard.edu">byunghun_lee@fas.harvard.edu</a></li>
+        <li><a href="https://github.com/bhlee1117" rel="noopener">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=bluHPzY7HD0C" rel="noopener">Google Scholar</a></li>
+        <li><a href="/assets/cv/Byung_Hun_Lee_CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="container footer-meta">© <span id="year">2026</span> Byung Hun Lee</div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

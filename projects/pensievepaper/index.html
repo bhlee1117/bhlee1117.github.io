@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PensievePaper · Byung Hun Lee</title>
+  <meta name="description" content="It reads the library you already keep, helps write summaries, and builds a map of what the papers actually establish: facts, hypotheses nobody has settled, open questions with two sides, and techniques — each tied to the papers and passages behind it.">
+  <meta name="author" content="Byung Hun Lee">
+  <link rel="canonical" href="https://bhlee1117.github.io/projects/pensievepaper/">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="PensievePaper · Byung Hun Lee">
+  <meta property="og:description" content="It reads the library you already keep, helps write summaries, and builds a map of what the papers actually establish: facts, hypotheses nobody has settled, open questions with two sides, and techniques — each tied to the papers and passages behind it.">
+  <meta property="og:url" content="https://bhlee1117.github.io/projects/pensievepaper/">
+  <meta property="og:image" content="https://bhlee1117.github.io/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="/">Byung Hun Lee</a>
+      <ul class="tabs">
+        <li><a href="/">Bio</a></li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/cv/">CV</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/projects/" aria-current="page">Vibe coding</a></li>
+        <li><a href="/skills/">Skills</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow"><a href="/projects/">Vibe coding</a></p>
+        <h1>PensievePaper</h1>
+        <p class="project-tagline big">A companion to a Zotero library that maps what the papers establish</p>
+        <p class="lead">It reads the library you already keep, helps write summaries, and builds a map of what the papers actually establish: facts, hypotheses nobody has settled, open questions with two sides, and techniques — each tied to the papers and passages behind it.</p>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="container">
+        <figure class="wide-media">
+          <div class="media-frame" style="aspect-ratio: 1600 / 1000">
+            <img src="/assets/img/projects/pensievepaper.webp" alt="The PensievePaper concept map: cards stating findings, each carrying the paper it rests on, with the papers in the graph listed down the left." loading="lazy">
+          </div>
+          <figcaption>The concept map. Each card is a statement, with the paper and passage it rests on attached; the panel on the left lists every paper the map cites and how many cards depend on it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container narrow detail-prose">
+      <section class="detail-block">
+        <h2>Why I built it</h2>
+          <p>This is where <a href="/projects/papertree/">PaperTree</a> went next. PaperTree worked over a field; PensievePaper works over the Zotero library I already keep, with the PDFs and the exact passages attached, so a claim on the map can be traced back to the sentence it came from.</p>
+          <p>It never writes to Zotero. Everything it makes — the map, the highlights, the summaries — lives in its own folder, so the library is safe from it.</p>
+      </section>
+      <section class="detail-block">
+        <h2>Summaries that point back at the paper</h2>
+          <p>A summary is written in a fixed order: the problem, the main question, the take-away in one sentence, then the data and how it was acquired, the logic of each figure, and the findings. Click a finding and the PDF scrolls to its passage and marks it; click a figure and it goes to the caption.</p>
+          <p>A quote that is not actually in the PDF text is dropped rather than shown, and a quote found on a different page moves its own link to the right one. A summary you edit is marked as yours and is never overwritten by a later batch.</p>
+      </section>
+      <section class="detail-block">
+        <h2>The map</h2>
+          <p>Cards come in a few kinds: a fact, a hypothesis that data or theory suggested but later work has not settled, a question with two sides and the papers on each, a technique with where it was introduced and improved, and a topic that gathers the rest. When later work settles a hypothesis, one click turns it into a fact and keeps the papers that first proposed it.</p>
+          <p>Every reference carries a page, a quote, a note, pasted pictures, and hashtags for what the evidence was recorded in — species, preparation, method. So you can fade everything on the map that is not backed by at least one in-vivo mouse recording, which is the question I kept asking by hand.</p>
+          <p>A second view groups the papers into labs by author overlap and draws who trained where, and a third turns part of the map into a publication-style figure: panels lettered a, b, c over a shared numbered key that prints the source of every layer, with a hypothesis drawn dashed until it is confirmed.</p>
+      </section>
+      <section class="detail-block">
+        <h2>One work, not three rows</h2>
+          <p>A preprint and the version that was published are one row, and so is the same article filed twice — matched by DOI, or by title and an author in nearby years. Two published papers with their own DOIs are never merged. One summary is written for the work, and the map counts it once.</p>
+      </section>
+      <section class="detail-block">
+        <h2>The agent</h2>
+          <p>It can run on an API key or through a Claude Code sign-in, and either way it only proposes: nothing enters the map until you accept it. Text inside a PDF is treated as data, not as instructions.</p>
+          <p>The rule I care about most is about numbers. If it proposes a chart, it has to name the node, the reference with its page and quote, and where in the paper the number is — a table, a panel. It does not get to make a number up, and a series you typed yourself is labelled in the key as having no source.</p>
+      </section>
+        <ul class="chips" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Vanilla JS</li><li>Zotero</li><li>Claude API</li><li>Claude Agent SDK</li></ul>
+        <p class="media-note">Not public yet; this is the tool I use on my own library.</p>
+        <p class="back-link"><a href="/projects/">← All vibe coding projects</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="/">Byung Hun Lee</a>
+        <p>Department of Chemistry and Chemical Biology, Harvard University<br>12 Oxford Street, Cambridge, MA 02138</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="mailto:byunghun_lee@fas.harvard.edu">byunghun_lee@fas.harvard.edu</a></li>
+        <li><a href="https://github.com/bhlee1117" rel="noopener">GitHub</a></li>
+        <li><a href="https://scholar.google.com/citations?user=bluHPzY7HD0C" rel="noopener">Google Scholar</a></li>
+        <li><a href="/assets/cv/Byung_Hun_Lee_CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="container footer-meta">© <span id="year">2026</span> Byung Hun Lee</div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

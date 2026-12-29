@@ -1,19 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vibe coding projects · Byung Hun Lee</title>
-  <meta name="description" content="Research tools Byung Hun Lee builds with AI coding assistants: BrainCAD for stereotaxic planning, PaperTree for the literature, and Genesis for molecular cloning.">
+  <meta name="description" content="Research tools Byung Hun Lee builds with AI coding assistants: Pensieve for MATLAB analysis, PensievePaper for the literature, BrainCAD for stereotaxic planning, and Genesis for molecular cloning.">
   <meta name="author" content="Byung Hun Lee">
   <link rel="canonical" href="https://bhlee1117.github.io/projects/">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
 
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Vibe coding projects · Byung Hun Lee">
-  <meta property="og:description" content="Research tools Byung Hun Lee builds with AI coding assistants: BrainCAD for stereotaxic planning, PaperTree for the literature, and Genesis for molecular cloning.">
+  <meta property="og:description" content="Research tools Byung Hun Lee builds with AI coding assistants: Pensieve for MATLAB analysis, PensievePaper for the literature, BrainCAD for stereotaxic planning, and Genesis for molecular cloning.">
   <meta property="og:url" content="https://bhlee1117.github.io/projects/">
   <meta property="og:image" content="https://bhlee1117.github.io/assets/img/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -53,6 +52,28 @@
     <section class="section tight">
       <div class="container">
         <div class="projects">
+        <article class="project">
+          <div class="project-shot"><a class="shot-link" href="/projects/pensieve/" aria-hidden="true" tabindex="-1"></a><img src="/assets/img/projects/pensieve-card.webp" width="1280" height="800" loading="lazy" alt="The Pensieve canvas: data nodes feeding function and plot nodes, with coloured wires showing which results are current."></div>
+          <div class="project-body">
+            <h2><a href="/projects/pensieve/">Pensieve</a></h2>
+            <p class="project-tagline">A node graph for MATLAB analysis, driven from the browser</p>
+            <p>Wires data, my own MATLAB functions and plotting code into one graph. Everything computes in MATLAB on the machine that holds the data; the browser is only the control surface.</p>
+            <ul class="project-points"><li>Wires show what is current, stale or never computed, and why</li><li>Runs the same graph over many recordings</li><li>Exports a figure with the parameters and commit behind every panel</li></ul>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>React</li><li>MATLAB Engine</li></ul>
+            <div class="project-links"><a class="button small" href="/projects/pensieve/">Read more</a></div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-shot"><a class="shot-link" href="/projects/pensievepaper/" aria-hidden="true" tabindex="-1"></a><img src="/assets/img/projects/pensievepaper-card.webp" width="1280" height="800" loading="lazy" alt="The PensievePaper concept map: cards stating findings, each carrying the paper it rests on."></div>
+          <div class="project-body">
+            <h2><a href="/projects/pensievepaper/">PensievePaper</a></h2>
+            <p class="project-tagline">A companion to a Zotero library that maps what the papers establish</p>
+            <p>Reads the library I already keep, helps write summaries, and builds a map of facts, unsettled hypotheses, open questions and techniques — each tied to the passage behind it. It never writes to Zotero.</p>
+            <ul class="project-points"><li>Summaries whose findings jump to the passage in the PDF</li><li>Evidence tagged by species, preparation and method</li><li>Turns part of the map into a publication-style figure</li></ul>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>FastAPI</li><li>Zotero</li><li>Claude API</li></ul>
+            <div class="project-links"><a class="button small" href="/projects/pensievepaper/">Read more</a></div>
+          </div>
+        </article>
         <article class="project">
           <div class="project-shot"><a class="shot-link" href="/projects/braincad/" aria-hidden="true" tabindex="-1"></a><video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="/assets/img/projects/braincad.webp" width="1280" height="800" aria-label="BrainCAD in use: orbiting the 3D mouse brain, switching preset views, and moving the target so the coronal, sagittal and horizontal atlas slices update."><source src="/assets/video/braincad-demo.mp4" type="video/mp4"></video></div>
           <div class="project-body">
